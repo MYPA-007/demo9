@@ -1,0 +1,16 @@
+version: "3"
+services:
+  mysql:
+    image: mysql:8
+    container_name: mysql8
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: productserviceDB
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql-data:/var/lib/mysql    #memory to store data even container stopped
+    restart: unless-stopped   #check restart option
+
+volumes:
+  mysql-data:
